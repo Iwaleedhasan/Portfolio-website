@@ -170,9 +170,10 @@
     /* Floating Pill Navbar */
     .site-header {
       position: fixed;
-      top: 20px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
+      width: auto !important;
       z-index: 1000;
       display: flex;
       justify-content: center;
@@ -181,7 +182,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 6px 14px 6px 18px;
+      padding: 6px 12px 6px 14px;
       background: #141416 !important;
       border: 1px solid rgba(255, 255, 255, 0.14) !important;
       border-radius: 999px;
@@ -189,11 +190,47 @@
       backdrop-filter: blur(12px);
     }
     .floating-pill-nav a.brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: #f5f4f0 !important;
       font-weight: 700;
       font-size: 15px;
       letter-spacing: -0.02em;
       text-decoration: none;
+    }
+    .brand-monogram {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #f5f4f0;
+      color: #141416;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    /* Architectural Blueprint Grid Background on About/Hero */
+    .about-section {
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(128, 128, 128, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 128, 128, 0.065) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-family: "Geist Mono", "Space Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sc-ink-soft);
+      margin-bottom: 10px;
     }
     .floating-pill-nav .nav-actions {
       display: flex;
@@ -249,42 +286,98 @@
       overflow: hidden;
       box-sizing: border-box;
     }
+    .hero-footer {
+      padding-right: 175px;
+      box-sizing: border-box;
+    }
     @media (max-width: 700px) {
+      .site-header {
+        top: 14px !important;
+        width: auto !important;
+      }
       .hero {
-        padding-top: 86px !important;
-        min-height: 560px;
+        padding: 78px 18px 20px !important;
+        min-height: 100svh;
         height: 100svh;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+      .hero-heading-composition {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        margin-top: 6px !important;
       }
       .hero-display-title {
-        font-size: clamp(28px, 8.2vw, 42px) !important;
-        line-height: 1.05 !important;
+        font-size: clamp(34px, 10.4vw, 54px) !important;
+        line-height: 0.94 !important;
       }
       .hero-portrait-link {
-        width: clamp(140px, 22svh, 185px) !important;
-        bottom: 74px !important; /* Elevated above footer text to prevent overlap */
-        max-height: 240px;
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        width: clamp(160px, 24svh, 215px) !important;
+        margin: auto !important;
         z-index: 2;
       }
       .hero-footer {
-        position: absolute !important;
-        bottom: 16px !important;
-        left: 0 !important;
-        right: 0 !important;
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        padding-inline: 18px !important;
+        padding: 0 148px 0 0 !important;
         display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        z-index: 1 !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        z-index: 4 !important;
         pointer-events: none;
       }
+      .portrait-motion-active .hero-footer {
+        visibility: visible !important;
+      }
       .hero-year {
-        font-size: 14px !important;
-        font-weight: 700 !important;
+        display: block !important;
+        font-size: 28px !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
       }
       .hero-focus {
-        font-size: 10.5px !important;
+        text-align: left !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        max-width: 100% !important;
+        padding-bottom: 0 !important;
+      }
+      .biography {
+        padding-block: 56px 68px !important;
+        gap: 28px !important;
+      }
+      .bio-introduction {
+        gap: 18px !important;
+      }
+      .bio-introduction h2 {
+        font-size: clamp(44px, 12vw, 64px) !important;
+      }
+      .bio-role {
+        font-size: 22px !important;
+      }
+      .bio-portrait {
+        order: 0 !important;
+        max-width: 240px !important;
+        margin: 4px auto !important;
+      }
+      .bio-description .bio-lead {
+        font-size: 20px !important;
+        line-height: 1.4 !important;
       }
     }
     @media (min-width: 701px) and (max-width: 1024px) {
@@ -361,12 +454,13 @@
     .portrait-motion-active .portrait-journey {
       visibility: visible;
     }
-    .portrait-motion-active .hero-portrait-link img,
-    .portrait-motion-active .bio-portrait img {
-      opacity: 0;
+    .portrait-motion-active .hero-portrait-link,
+    .portrait-motion-active .bio-portrait {
+      opacity: 0 !important;
+      visibility: hidden !important;
     }
     .portrait-sticky-stage {
-      height: 100vh;
+      height: 100svh !important;
       position: sticky;
       top: 0;
     }
@@ -737,7 +831,10 @@
   <!-- Header / Floating Pill Navbar -->
   <header class="site-header">
     <div class="floating-pill-nav">
-      <a class="brand-pill" href="#about" aria-label="Waleed Hassan Home">Waleed</a>
+      <a class="brand-pill" href="#about" aria-label="Waleed Hassan Home">
+        <span class="brand-monogram" aria-hidden="true">W</span>
+        <span>Waleed</span>
+      </a>
       <div class="nav-actions">
         <button type="button" aria-label="Switch to light mode" aria-pressed="false" class="theme-toggle">
           <span class="wave-icon" style="--wave-icon-size: 18px;">
@@ -889,6 +986,7 @@
     <!-- Biography Section (Center 3-Column Reveal) -->
     <div id="biography" class="biography wrap measure-content" data-sc-act="flow">
       <div class="bio-introduction">
+        <span class="section-eyebrow">— 01 / PROFILE</span>
         <h2>Hi, I&#x27;m<br/> Waleed.</h2>
         <p class="bio-role">Software Engineer <span>&amp; Web Developer.</span></p>
         <div class="bio-current">

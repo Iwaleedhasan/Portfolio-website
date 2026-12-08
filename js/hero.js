@@ -10,10 +10,11 @@
       hero.removeAttribute('data-hero-intro-pending');
     }
 
-    // 3D Card tilt on mouse move over hero
+    // 3D Card tilt on mouse move over hero (desktop only)
     if (portrait && hero) {
+      const mobileBp = window.matchMedia('(max-width: 700px)');
       hero.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' || mobileBp.matches) return;
         const rect = portrait.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
@@ -24,6 +25,10 @@
       });
 
       hero.addEventListener('pointerleave', () => {
+        if (mobileBp.matches) {
+          portrait.style.transform = '';
+          return;
+        }
         portrait.style.transform = 'translate(-50%) perspective(800px) rotateX(0deg) rotateY(0deg)';
       });
     }
@@ -94,7 +99,7 @@
       });
     });
 
-    // Subtitle phrase scrambler
+    // Subtitle phrase scrambler with smooth character reveal
     const focusEl = document.querySelector('.hero-focus');
     if (focusEl) {
       const phrases = [
@@ -102,14 +107,40 @@
         'ALGORITHMIC WORKFLOW ARCHITECTURE',
         'RELATIONAL & LOW-LATENCY SYSTEMS'
       ];
+      const textSpan = focusEl.querySelector('.terminal-text span:nth-child(2)');
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/&';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let pIdx = 0;
+
+      function scrambleTo(target) {
+        if (!textSpan) return;
+        if (reduceMotion.matches) {
+          textSpan.textContent = target;
+          return;
+        }
+        let step = 0;
+        const total = target.length;
+        const timer = setInterval(() => {
+          textSpan.textContent = target
+            .split('')
+            .map((ch, idx) => {
+              if (ch === ' ') return ' ';
+              if (idx < step) return ch;
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join('');
+          step += 1.2;
+          if (step >= total) {
+            clearInterval(timer);
+            textSpan.textContent = target;
+          }
+        }, 28);
+      }
+
       setInterval(() => {
         pIdx = (pIdx + 1) % phrases.length;
-        const textSpan = focusEl.querySelector('.terminal-text span:nth-child(2)');
-        if (textSpan) {
-          textSpan.textContent = phrases[pIdx];
-        }
-      }, 4000);
+        scrambleTo(phrases[pIdx]);
+      }, 4200);
     }
   }
 

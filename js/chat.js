@@ -318,17 +318,19 @@ You can also send a direct message using the contact form at the bottom of this 
       }
       @media (max-width: 600px) {
         .waleed-chat-fab {
-          bottom: 18px;
-          right: 18px;
-          padding: 10px 16px;
-          font-size: 13px;
+          bottom: 16px;
+          right: 16px;
+          padding: 9px 14px;
+          font-size: 12.5px;
+          border-radius: 12px;
+          gap: 7px;
         }
         .waleed-chat-panel {
-          bottom: 74px;
+          bottom: 68px;
           right: 12px;
           left: 12px;
           width: auto;
-          height: min(520px, calc(100svh - 96px));
+          height: min(520px, calc(100svh - 88px));
           border-radius: 18px;
         }
       }
