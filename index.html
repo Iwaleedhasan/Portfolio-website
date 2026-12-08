@@ -214,13 +214,99 @@
       flex-shrink: 0;
     }
 
-    /* Architectural Blueprint Grid Background on About/Hero */
+    /* Intro Splash Overlay */
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--sc-canvas);
+      color: var(--sc-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
+    }
+    .intro-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vh, 18px);
+      animation: introReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .intro-splash-line {
+      font-family: "Instrument Sans", "Space Grotesk", system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin: 0;
+    }
+    .intro-splash-name {
+      font-size: clamp(34px, 7.5vw, 88px);
+      color: var(--sc-ink);
+    }
+    .intro-splash-role {
+      font-size: clamp(26px, 5.8vw, 68px);
+      color: var(--sc-ink-soft);
+    }
+    .intro-splash-bracket {
+      opacity: 0.45;
+      font-weight: 700;
+    }
+    .intro-splash-bar {
+      width: min(220px, 60vw);
+      height: 2px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+    .intro-splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sc-ink);
+      animation: introBarFill 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-skip-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--sc-surface);
+      color: var(--sc-ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: "Geist Mono", "Space Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .intro-skip-btn:hover {
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+    @keyframes introReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes introBarFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-splash { display: none !important; }
+    }
+
     .about-section {
       position: relative;
-      background-image:
-        linear-gradient(to right, rgba(128, 128, 128, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(128, 128, 128, 0.065) 1px, transparent 1px);
-      background-size: 48px 48px;
     }
     .section-eyebrow {
       display: inline-block;
@@ -287,8 +373,30 @@
       box-sizing: border-box;
     }
     .hero-footer {
-      padding-right: 175px;
+      bottom: 84px !important;
+      left: 0;
+      right: 0;
       box-sizing: border-box;
+    }
+    .terminal-text {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: "Geist Mono", "Space Mono", monospace;
+      letter-spacing: 0.04em;
+    }
+    .terminal-caret {
+      display: inline-block;
+      width: 1.5px;
+      height: 1.05em;
+      background: currentColor;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: caretBlink 0.85s steps(1) infinite;
+    }
+    @keyframes caretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
     }
     @media (max-width: 700px) {
       .site-header {
@@ -296,48 +404,54 @@
         width: auto !important;
       }
       .hero {
-        padding: 78px 18px 20px !important;
+        padding: 74px 18px 22px !important;
         min-height: 100svh;
         height: 100svh;
         display: flex !important;
         flex-direction: column !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
         align-items: center !important;
+        gap: 18px !important;
       }
       .hero-heading-composition {
+        order: 1 !important;
         position: relative !important;
         bottom: auto !important;
         left: auto !important;
         right: auto !important;
         width: 100% !important;
-        margin-top: 6px !important;
+        margin-top: 8px !important;
       }
       .hero-display-title {
-        font-size: clamp(34px, 10.4vw, 54px) !important;
+        font-size: clamp(36px, 10.8vw, 56px) !important;
         line-height: 0.94 !important;
       }
       .hero-portrait-link {
+        order: 2 !important;
         position: relative !important;
         left: auto !important;
         bottom: auto !important;
         transform: none !important;
-        width: clamp(160px, 24svh, 215px) !important;
-        margin: auto !important;
+        width: clamp(168px, 26svh, 220px) !important;
+        margin: 8px auto 0 !important;
         z-index: 2;
       }
       .hero-footer {
+        order: 3 !important;
         position: relative !important;
         bottom: auto !important;
         left: auto !important;
         right: auto !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        padding: 0 148px 0 0 !important;
+        padding: 0 !important;
+        margin-top: auto !important;
+        margin-bottom: 52px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-start !important;
         justify-content: flex-end !important;
-        gap: 6px !important;
+        gap: 8px !important;
         z-index: 4 !important;
         pointer-events: none;
       }
@@ -346,7 +460,7 @@
       }
       .hero-year {
         display: block !important;
-        font-size: 28px !important;
+        font-size: 32px !important;
         font-weight: 800 !important;
         line-height: 1 !important;
       }
@@ -828,6 +942,18 @@
 </head>
 
 <body>
+  <!-- Intro Page Overlay -->
+  <div id="intro-splash" class="intro-splash" role="status" aria-label="Intro">
+    <div class="intro-splash-content">
+      <p class="intro-splash-line intro-splash-name"><span class="intro-splash-bracket">&lt;</span>Waleed Hassan<span class="intro-splash-bracket">/&gt;</span></p>
+      <p class="intro-splash-line intro-splash-role"><span class="intro-splash-bracket">&lt;</span>Software Engineer<span class="intro-splash-bracket">/&gt;</span></p>
+      <div class="intro-splash-bar" aria-hidden="true">
+        <div class="intro-splash-bar-fill"></div>
+      </div>
+    </div>
+    <button type="button" id="intro-skip-btn" class="intro-skip-btn">Skip Intro →</button>
+  </div>
+
   <!-- Header / Floating Pill Navbar -->
   <header class="site-header">
     <div class="floating-pill-nav">
@@ -974,11 +1100,11 @@
       <div class="hero-footer">
         <span class="hero-year">©2026</span>
         <span class="hero-focus">
-          <span class="terminal-text">
-            <span aria-hidden="true">[[ </span>
-            <span>WEB DEVELOPMENT &amp; AI SYSTEMS</span>
+          <span class="terminal-text" data-running="true">
+            <span aria-hidden="true">[[</span>
+            <span class="terminal-phrase">RESPONSIVE WEB INTERFACES</span>
             <span class="terminal-caret" aria-hidden="true"></span>
-            <span aria-hidden="true"> ]]</span>
+            <span aria-hidden="true">]]</span>
           </span>
         </span>
       </div>

@@ -99,48 +99,72 @@
       });
     });
 
-    // Subtitle phrase scrambler with smooth character reveal
+    // Intro Splash Dismissal (auto after ~2s or Skip Intro button)
+    const introSplash = document.getElementById('intro-splash');
+    const introSkipBtn = document.getElementById('intro-skip-btn');
+    if (introSplash) {
+      let dismissed = false;
+      function dismissIntro() {
+        if (dismissed) return;
+        dismissed = true;
+        introSplash.classList.add('is-hidden');
+        setTimeout(() => {
+          introSplash.style.display = 'none';
+        }, 600);
+      }
+      if (introSkipBtn) {
+        introSkipBtn.addEventListener('click', dismissIntro);
+      }
+      setTimeout(dismissIntro, 2000);
+    }
+
+    // Subtitle typewriter + backspace animation (matches clean terminal cursor)
     const focusEl = document.querySelector('.hero-focus');
     if (focusEl) {
       const phrases = [
-        'WEB DEVELOPMENT & AI SYSTEMS',
-        'ALGORITHMIC WORKFLOW ARCHITECTURE',
-        'RELATIONAL & LOW-LATENCY SYSTEMS'
+        'RESPONSIVE WEB INTERFACES',
+        'ALGORITHMIC SOFTWARE',
+        'RELATIONAL & LOW-LATENCY SYSTEMS',
+        'WEB DEVELOPMENT & AI SYSTEMS'
       ];
       const textSpan = focusEl.querySelector('.terminal-text span:nth-child(2)');
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/&';
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let pIdx = 0;
 
-      function scrambleTo(target) {
-        if (!textSpan) return;
-        if (reduceMotion.matches) {
-          textSpan.textContent = target;
-          return;
-        }
-        let step = 0;
-        const total = target.length;
-        const timer = setInterval(() => {
-          textSpan.textContent = target
-            .split('')
-            .map((ch, idx) => {
-              if (ch === ' ') return ' ';
-              if (idx < step) return ch;
-              return chars[Math.floor(Math.random() * chars.length)];
-            })
-            .join('');
-          step += 1.2;
-          if (step >= total) {
-            clearInterval(timer);
-            textSpan.textContent = target;
+      if (textSpan && !reduceMotion.matches) {
+        let pIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = false;
+        textSpan.textContent = phrases[0];
+
+        function tickTypewriter() {
+          const current = phrases[pIdx];
+          if (!deleting) {
+            if (charIdx < current.length) {
+              charIdx += 1;
+              textSpan.textContent = current.slice(0, charIdx);
+              setTimeout(tickTypewriter, 55);
+            } else {
+              deleting = true;
+              setTimeout(tickTypewriter, 1900);
+            }
+          } else {
+            if (charIdx > 0) {
+              charIdx -= 1;
+              textSpan.textContent = current.slice(0, charIdx);
+              setTimeout(tickTypewriter, 32);
+            } else {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tickTypewriter, 260);
+            }
           }
-        }, 28);
-      }
+        }
 
-      setInterval(() => {
-        pIdx = (pIdx + 1) % phrases.length;
-        scrambleTo(phrases[pIdx]);
-      }, 4200);
+        setTimeout(() => {
+          deleting = true;
+          tickTypewriter();
+        }, 2200);
+      }
     }
   }
 
