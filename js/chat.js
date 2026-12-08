@@ -25,26 +25,29 @@ Graduated in 2024 with a foundation in mathematics, physics, and analytical prob
 Jadeed Dastgir Ideal High School, Gujranwala.
 Completed secondary school education in 2022 with distinction in core sciences and mathematics.`,
 
-    projects: `Here are Waleed's 4 featured projects:
+    projects: `Here are Waleed's 5 featured projects:
 
-1. **Assignment Management System**
+1. **PayDish — Fair Group Expense Splitter (Live Web App & PWA)**
+A live React, Vite, Tailwind CSS, and Supabase Progressive Web App for splitting group expenses fairly with zero limits, supporting multi-currency tracking, receipt attachments, and automated settlements. Try it live at [paydish.vercel.app](https://paydish.vercel.app).
+
+2. **Assignment Management System**
 A workflow coordination application built in Python utilizing Data Structures and Queue Logic to organize submissions, deadlines, and evaluations.
 
-2. **Thesis Management System**
+3. **Thesis Management System**
 A relational database application designed with SQL and MySQL to coordinate thesis proposals, supervisor allocations, and evaluation milestones.
 
-3. **Solitaire Game**
+4. **Solitaire Game**
 A desktop card game engineered in C++ featuring deck shuffling algorithms, legal move verification, and state machine logic.
 
-4. **Inventory Management System**
+5. **Inventory Management System**
 An object-oriented C# desktop application featuring automated stock threshold alerts, catalog ledgers, and transaction logging.`,
 
     skills: `Waleed's technical skills and tools include:
 
-• **Programming Languages:** Python, C++, C#, JavaScript (ES6+), SQL, HTML5, CSS3.
-• **Web & Frontend:** Responsive Mobile-First Design, Semantic HTML, CSS Grid & Flexbox, Vercel Serverless Functions.
-• **Databases & Systems:** MySQL, Relational Schema Design, Data Structures & Algorithms, OOP.
-• **Developer Tools:** Git, GitHub, Linux / Bash, Visual Studio, VS Code.`,
+• **Programming Languages:** Python, C++, C#, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3.
+• **Web & Frontend:** React, Vite, Tailwind CSS, Progressive Web Apps (PWA), Responsive Mobile-First Design.
+• **Databases & Cloud:** Supabase, MySQL, Relational Schema Design, Vercel Serverless Functions.
+• **CS Fundamentals & Tools:** Data Structures & Algorithms, OOP, Git, GitHub, Linux / Bash.`,
 
     experience: `Waleed's academic and practical experience:
 
@@ -55,7 +58,7 @@ Active coursework and software projects at University of Engineering and Technol
 Managed operational catalog records, audited transactions, and maintained accurate inventory logging with high attention to detail.
 
 • **Software & Web Engineering Practice**
-Built responsive web interfaces, C++ algorithmic game systems, and relational MySQL database applications.`,
+Built live web applications like PayDish ([paydish.vercel.app](https://paydish.vercel.app)), C++ algorithmic game systems, and relational MySQL database applications.`,
 
     contact: `You can reach Waleed directly through any of these channels:
 
@@ -148,13 +151,13 @@ You can also send a direct message using the contact form at the bottom of this 
     if (/\b(education|degree|study|studies|university|college|school|uet|fsc|matric|punjab|jadeed|academic)\b/.test(q)) {
       return KNOWLEDGE.education;
     }
-    if (/\b(projects?|thesis|assignment|solitaire|inventory|portfolio)\b/.test(q)) {
+    if (/\b(projects?|paydish|expense|split|thesis|assignment|solitaire|inventory|portfolio)\b/.test(q)) {
       return KNOWLEDGE.projects;
     }
     if (/\b(experience|career|job|employment|mega market)\b/.test(q)) {
       return KNOWLEDGE.experience;
     }
-    if (/\b(skills?|stack|tech|languages?|python|javascript|html|css|sql|mysql|ai|tools?|frameworks?)\b/.test(q) || /\bc\+\+|\bc#/i.test(q)) {
+    if (/\b(skills?|stack|tech|languages?|python|javascript|typescript|react|vite|tailwind|supabase|pwa|html|css|sql|mysql|ai|tools?|frameworks?)\b/.test(q) || /\bc\+\+|\bc#/i.test(q)) {
       return KNOWLEDGE.skills;
     }
     if (/\b(who are you|who is waleed|about|bio|tell me about)\b/.test(q)) {

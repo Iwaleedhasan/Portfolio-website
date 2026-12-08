@@ -517,11 +517,11 @@
     /* Project Folders Grid */
     .project-folder-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       padding-top: 32px;
     }
-    @media (max-width: 1100px) {
+    @media (max-width: 960px) {
       .project-folder-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
@@ -909,6 +909,7 @@
     linkedin: "https://www.linkedin.com/in/waleed-hassan-98768b330"
   },
   projects: {
+    "PayDish": "React · Supabase · PWA (paydish.vercel.app)",
     "Assignment Management System": "Python · DSA · Queue Logic",
     "Thesis Management System": "SQL · MySQL · Relational Schema",
     "Solitaire Game": "C++ · Game Logic · Algorithms",
@@ -1071,6 +1072,8 @@
             <li>Object-Oriented Design</li>
             <li>Git</li>
             <li>GitHub</li>
+            <li>Supabase</li>
+            <li>Vite / PWA</li>
             <li>Linux / Bash</li>
             <li>Vercel Serverless</li>
             <li>Responsive Design</li>
@@ -1096,9 +1099,35 @@
     </div>
     <p class="projects-intro">Independent projects and professional software. Open a folder to explore technical details and architecture.</p>
 
-    <!-- 4 Skeuomorphic Folders Grid -->
+    <!-- 5 Skeuomorphic Folders Grid -->
     <div class="project-folder-grid">
-      <!-- Folder 1: Assignment Management System -->
+      <!-- Folder 1: PayDish (Live Web App & PWA) -->
+      <button type="button" class="project-folder" data-folder-id="paydish" aria-expanded="false" aria-controls="project-details-panel">
+        <span class="sr-only">PayDish Expense Splitter</span>
+        <span class="folder-scene" aria-hidden="true">
+          <span class="folder-back"></span>
+          <span class="folder-paper folder-paper-preview">
+            <div>
+              <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#ffffff; background:#0f7b63; padding:2px 6px; border-radius:4px;">LIVE WEB APP · PWA</span>
+              <strong style="display:block; margin-top:8px; font-size:15px; color:#111; line-height:1.2;">PayDish</strong>
+              <span style="font-size:12px; color:#555; display:block; margin-top:4px;">React · Supabase · Tailwind</span>
+            </div>
+            <span style="font-size:12px; font-weight:600; color:#0f7b63; display:flex; align-items:center; gap:4px;">Click to view ↗</span>
+          </span>
+          <span class="folder-front">
+            <span class="folder-front-title">PayDish — Expense Splitter</span>
+            <span class="folder-open-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </span>
+          </span>
+        </span>
+        <span class="folder-caption">
+          <span>LIVE WEB APP · PWA</span>
+          <span class="folder-caption-action">View details ↗</span>
+        </span>
+      </button>
+
+      <!-- Folder 2: Assignment Management System -->
       <button type="button" class="project-folder" data-folder-id="assignment-management-system" aria-expanded="false" aria-controls="project-details-panel">
         <span class="sr-only">Assignment Management System</span>
         <span class="folder-scene" aria-hidden="true">
@@ -1213,7 +1242,42 @@
       </div>
 
       <div class="project-studies">
-        <!-- Study 1: Assignment Management System -->
+        <!-- Study 1: PayDish -->
+        <article hidden="" class="project-study" data-project-id="paydish" data-category="LIVE WEB APP · PWA">
+          <div class="case-study-hero-card">
+            <span class="badge" style="background:#0f7b63; color:#ffffff;">LIVE WEB APP · PWA</span>
+            <h3>PayDish — Fair Group Expense Splitter</h3>
+            <p style="color:var(--sc-ink-soft); font-size:16px; margin:0 0 16px 0;">Split group expenses fairly — free, with no limits. A live installable Progressive Web App for shared bills, settlements, and group balances.</p>
+            <div class="case-study-grid">
+              <div>
+                <h4 style="margin:0 0 8px 0; color:var(--sc-ink); font-size:16px;">Full-Stack PWA &amp; Settlement Engine</h4>
+                <p style="color:var(--sc-ink-soft); font-size:14px; line-height:1.6; margin:0 0 12px 0;">Built with React, Vite, Tailwind CSS, and Supabase for real-time expense syncing. Includes multi-currency support (PKR, USD, EUR, and more), strict schema validation, JPG/PNG receipt upload verification, group invite links, and automated fair debt settlement calculations.</p>
+                <div class="case-study-tags">
+                  <span class="case-study-tag">React</span>
+                  <span class="case-study-tag">Vite</span>
+                  <span class="case-study-tag">Supabase</span>
+                  <span class="case-study-tag">Tailwind CSS</span>
+                  <span class="case-study-tag">PWA</span>
+                </div>
+              </div>
+              <div style="background:var(--sc-canvas); padding:16px; border-radius:10px; border:1px solid var(--line);">
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--sc-ink-soft); margin-bottom:8px;">Project Specifications</div>
+                <div style="font-size:13px; line-height:1.7;">
+                  <div><strong>Live URL:</strong> paydish.vercel.app</div>
+                  <div><strong>Stack:</strong> React, Vite, Supabase, Tailwind</div>
+                  <div><strong>Capabilities:</strong> Multi-currency, Receipts, Installable PWA</div>
+                </div>
+                <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:14px;">
+                  <a href="https://paydish.vercel.app" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; color:#10b981; font-weight:700; text-decoration:none; font-size:14px;">
+                    Launch Live App ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Study 2: Assignment Management System -->
         <article hidden="" class="project-study" data-project-id="assignment-management-system" data-category="ALGORITHMS &amp; DSA">
           <div class="case-study-hero-card">
             <span class="badge">ALGORITHMS &amp; DSA</span>
