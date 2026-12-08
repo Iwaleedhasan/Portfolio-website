@@ -124,10 +124,10 @@
       const phrases = [
         'RESPONSIVE WEB INTERFACES',
         'ALGORITHMIC SOFTWARE',
-        'RELATIONAL & LOW-LATENCY SYSTEMS',
-        'WEB DEVELOPMENT & AI SYSTEMS'
+        'RELATIONAL & WEB SYSTEMS',
+        'FULL-STACK & AI APPS'
       ];
-      const textSpan = focusEl.querySelector('.terminal-text span:nth-child(2)');
+      const textSpan = focusEl.querySelector('.terminal-phrase') || focusEl.querySelector('.terminal-text span:nth-child(2)');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       if (textSpan && !reduceMotion.matches) {

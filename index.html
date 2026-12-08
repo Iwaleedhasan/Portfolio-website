@@ -375,8 +375,13 @@
     .hero-footer {
       bottom: 84px !important;
       left: 0;
-      right: 0;
+      right: 0 !important;
       box-sizing: border-box;
+    }
+    .hero-focus {
+      font-size: clamp(11.5px, 1vw, 14px) !important;
+      max-width: calc(50% - 175px) !important;
+      text-align: right;
     }
     .terminal-text {
       display: inline-flex;
@@ -444,7 +449,7 @@
         right: auto !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        padding: 0 !important;
+        padding: 0 136px 0 0 !important;
         margin-top: auto !important;
         margin-bottom: 52px !important;
         display: flex !important;
